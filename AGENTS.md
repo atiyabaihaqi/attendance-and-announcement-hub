@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Prototype data lives in the browser: `src/lib/store.tsx` (React context persisted to localStorage, seeded by `src/lib/seed.ts`). Why: the user wants a testable prototype before a real database; swap the store for Cloud later.
+- Sign-in is a mock (demo account in `src/lib/store.tsx`), guarded client-side in `src/routes/_authenticated.tsx`. Why: no backend yet; replace with real auth when Cloud is enabled.
+- Attendance maths lives in `src/lib/rekap.ts` and is covered by `src/test/rekap.test.ts`. Why: dashboard, absensi and laporan must agree.
+- Filters, tabs and search text are URL search params read via `ambilSearch` in `src/lib/format.ts`. Why: shareable, reload-safe views.
+- UI copy and identifiers for domain data are Indonesian. Why: the app is fully Indonesian-language.
